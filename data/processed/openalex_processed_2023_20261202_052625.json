@@ -1,0 +1,92 @@
+[
+  {
+    "id": "https://openalex.org/W4327810158",
+    "original_title": "GPT-4 Technical Report",
+    "title": "GPT-4 Technical Report",
+    "title_camel_case": "gpt4TechnicalReport",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2303.08774"
+  },
+  {
+    "id": "https://openalex.org/W4322718191",
+    "original_title": "LLaMA: Open and Efficient Foundation Language Models",
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "title_camel_case": "llamaOpenAndEfficientFoundationLanguageModels",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2302.13971"
+  },
+  {
+    "id": "https://openalex.org/W4384918448",
+    "original_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "title_camel_case": "llama2OpenFoundationAndFineTunedChatModels",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2307.09288"
+  },
+  {
+    "id": "https://openalex.org/W4315754639",
+    "original_title": "Cancer statistics, 2023",
+    "title": "Cancer statistics, 2023",
+    "title_camel_case": "cancerStatistics2023",
+    "publication_year": 2023,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21763"
+  },
+  {
+    "id": "https://openalex.org/W4390874575",
+    "original_title": "Segment Anything",
+    "title": "Segment Anything",
+    "title_camel_case": "segmentAnything",
+    "publication_year": 2023,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/iccv51070.2023.00371"
+  },
+  {
+    "id": "https://openalex.org/W4386076325",
+    "original_title": "YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors",
+    "title": "YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors",
+    "title_camel_case": "yolov7TrainableBagOfFreebiesSetsNewStateOfTheArtForRealTimeObjectDetectors",
+    "publication_year": 2023,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/cvpr52729.2023.00721"
+  },
+  {
+    "id": "https://openalex.org/W4323655724",
+    "original_title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+    "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+    "title_camel_case": "chatgptForGoodOnOpportunitiesAndChallengesOfLargeLanguageModelsForEducation",
+    "publication_year": 2023,
+    "type": "article",
+    "doi": "https://doi.org/10.1016/j.lindif.2023.102274"
+  },
+  {
+    "id": "https://openalex.org/W7133239970",
+    "original_title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "title_camel_case": "judgingLlmAsAJudgeWithMtBenchAndChatbotArena",
+    "publication_year": 2023,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.52202/075280-2020"
+  },
+  {
+    "id": "https://openalex.org/W4304195432",
+    "original_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "title_camel_case": "reactSynergizingReasoningAndActingInLanguageModels",
+    "publication_year": 2023,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.48550/arxiv.2210.03629"
+  },
+  {
+    "id": "https://openalex.org/W4389326242",
+    "original_title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "title_camel_case": "mambaLinearTimeSequenceModelingWithSelectiveStateSpaces",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2312.00752"
+  }
+]

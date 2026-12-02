@@ -1,36 +1,49 @@
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 import pendulum
-from airflow.sdk import dag, task
+from airflow.sdk import (
+    dag,
+    task,
+    Param,
+    get_current_context,
+    TaskGroup,
+)
 
 
 @dag(
     dag_id="first_openalex_pipeline",
-    description="My first Airflow pipeline using OpenAlex API",
+    description="OpenAlex ETL pipeline",
     schedule=None,
     start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
     catchup=False,
-    tags=["openalex", "learning", "etl"],
+    tags=["openalex", "etl"],
+    params={
+        "per_page": Param(5, type="integer", minimum=1, maximum=100),
+    },
 )
 def first_openalex_pipeline():
 
-    # TASK 1: Start pipeline
+    # TASK 1: START
     @task
     def start_pipeline():
         print("OpenAlex pipeline started!")
 
-    # TASK 2: Extract data from OpenAlex
+    # TASK 2: EXTRACT
     @task
-    def extract_openalex_data():
+    def extract_openalex_data(year: int):
+
+        context = get_current_context()
+        limit = context["params"]["per_page"]
 
         url = (
             "https://api.openalex.org/works"
-            "?filter=publication_year:2024"
-            "&per-page=5"
+            f"?filter=publication_year:{year}"
+            f"&per-page={limit}"
         )
 
         request = Request(
@@ -45,34 +58,120 @@ def first_openalex_pipeline():
         raw_folder.mkdir(parents=True, exist_ok=True)
 
         filename = (
-            "openalex_"
+            f"openalex_{year}_"
             + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
             + ".json"
         )
 
-        file_path = raw_folder / filename
+        raw_file = raw_folder / filename
 
-        with open(file_path, "w", encoding="utf-8") as file:
+        with raw_file.open("w", encoding="utf-8") as file:
             json.dump(data, file, indent=2, ensure_ascii=False)
 
-        print("OpenAlex data successfully downloaded!")
-        print(f"Total records: {len(data['results'])}")
-        print(f"Saved file: {file_path}")
+        print(f"Year: {year}")
+        print("Extracted records:", len(data["results"]))
+        print("Raw file:", raw_file)
 
-        return str(file_path)
+        return str(raw_file)
 
-    # TASK 3: Finish pipeline
+    # TASK 3: TRANSFORM
     @task
-    def finish_pipeline(file_path: str):
-        print("OpenAlex pipeline completed!")
-        print(f"Raw data location: {file_path}")
+    def transform_openalex_data(raw_file_path: str):
 
+        with open(raw_file_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        processed_records = []
+        seen_ids = set()
+
+        for record in data.get("results", []):
+
+            title = record.get("title") or ""
+            title = " ".join(title.split())
+
+            if not title:
+                continue
+
+            record_id = record.get("id")
+
+            if record_id and record_id in seen_ids:
+                continue
+
+            if record_id:
+                seen_ids.add(record_id)
+
+            words = re.findall(r"[^\W_]+", title, flags=re.UNICODE)
+
+            camel_case = (
+                words[0].lower()
+                + "".join(word.capitalize() for word in words[1:])
+                if words else ""
+            )
+
+            processed_records.append({
+                "id": record_id,
+                "original_title": title,
+                "title": title[:1].upper() + title[1:],
+                "title_camel_case": camel_case,
+                "publication_year": record.get("publication_year"),
+                "type": record.get("type"),
+                "doi": (record.get("doi") or "").lower() or None,
+            })
+
+        processed_folder = Path("/opt/airflow/data/processed")
+        processed_folder.mkdir(parents=True, exist_ok=True)
+
+        output_name = (
+            Path(raw_file_path).stem.replace(
+                "openalex_", "openalex_processed_", 1
+            ) + ".json"
+        )
+
+        output_file = processed_folder / output_name
+
+        with output_file.open("w", encoding="utf-8") as file:
+            json.dump(
+                processed_records,
+                file,
+                indent=2,
+                ensure_ascii=False,
+            )
+
+        print("Processed records:", len(processed_records))
+        print("Processed file:", output_file)
+
+        return str(output_file)
+
+    # TASK 4: FINISH
+    @task
+    def finish_pipeline(processed_file_paths):
+
+        print("ETL pipeline completed successfully!")
+
+        for file_path in processed_file_paths:
+            print("Final output:", file_path)
+
+    # TASK GROUP 1: EXTRACTION
+    with TaskGroup(group_id="extraction_group") as extraction_group:
+
+        raw_files = extract_openalex_data.expand(
+            year=[2022, 2023, 2024]
+        )
+
+    # TASK GROUP 2: TRANSFORMATION
+    with TaskGroup(group_id="transformation_group") as transformation_group:
+
+        processed_files = transform_openalex_data.expand(
+            raw_file_path=raw_files
+        )
+
+    # DEFINE WORKFLOW
     start = start_pipeline()
-    raw_file = extract_openalex_data()
-    finish = finish_pipeline(raw_file)
+    finish = finish_pipeline(processed_files)
 
-    start >> raw_file
-    raw_file >> finish
+    start >> extraction_group
+    extraction_group >> transformation_group
+    transformation_group >> finish
 
 
 first_openalex_pipeline()
