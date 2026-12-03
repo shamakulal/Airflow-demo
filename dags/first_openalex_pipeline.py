@@ -18,7 +18,7 @@ from airflow.sdk import (
 @dag(
     dag_id="first_openalex_pipeline",
     description="OpenAlex ETL pipeline",
-    schedule="0 9 * * *",
+    schedule=None,
     start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
     catchup=False,
     tags=["openalex", "etl"],
@@ -146,15 +146,51 @@ def first_openalex_pipeline():
         print("Processed file:", output_file)
 
         return str(output_file)
-
-    # TASK 4: FINISH
+    
+    # TASK 4: DATA QUALITY VALIDATION
     @task
-    def finish_pipeline(processed_file_paths):
+    def validate_openalex_data(processed_file_path: str):
+
+        print("Starting data quality validation")
+
+        with open(processed_file_path, "r", encoding="utf-8") as file:
+            records = json.load(file)
+
+        # Check 1: JSON must contain a list
+        if not isinstance(records, list):
+            raise ValueError("Output must contain a JSON list")
+
+        # Check 2: Output must not be empty
+        if not records:
+            raise ValueError("No processed records found")
+
+        # Check 3: Every record must have required fields
+        for index, record in enumerate(records):
+
+            if not record.get("id"):
+                raise ValueError(f"Record {index} has no ID")
+
+            if not record.get("title"):
+                raise ValueError(f"Record {index} has no title")
+
+            if not isinstance(record.get("publication_year"), int):
+                raise ValueError(
+                    f"Record {index} has an invalid publication year"
+                )
+
+        print("Total validated records:", len(records))
+        print("Data quality validation PASSED")
+
+        return processed_file_path
+    
+    # TASK 5: FINISH
+    @task
+    def finish_pipeline(validated_file_paths):
 
         print("ETL pipeline completed successfully!")
 
-        for file_path in processed_file_paths:
-            print("Final output:", file_path)
+        for file_path in validated_file_paths:
+            print("Validated output:", file_path)
 
     # TASK GROUP 1: EXTRACTION
     with TaskGroup(group_id="extraction_group") as extraction_group:
@@ -170,13 +206,18 @@ def first_openalex_pipeline():
             raw_file_path=raw_files
         )
 
-    # DEFINE WORKFLOW
+    # TASK 4: VALIDATION
+    validated_files = validate_openalex_data.expand(
+        processed_file_path=processed_files
+    )
+
+    # TASK 5: FINISH
     start = start_pipeline()
-    finish = finish_pipeline(processed_files)
+    finish = finish_pipeline(validated_files)
 
     start >> extraction_group
     extraction_group >> transformation_group
-    transformation_group >> finish
-
+    transformation_group >> validated_files
+    validated_files >> finish
 
 first_openalex_pipeline()
