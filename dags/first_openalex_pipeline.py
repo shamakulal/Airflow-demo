@@ -40,22 +40,24 @@ def first_openalex_pipeline():
         retry_delay=timedelta(minutes=1),
         execution_timeout=timedelta(minutes=5),
     )
+    @task(
+    retries=2,
+    retry_delay=timedelta(minutes=1),
+    execution_timeout=timedelta(minutes=5),
+)
     def extract_openalex_data(year: int):
 
-        context = get_current_context()
-        limit = context["params"]["per_page"]
-        
         api_url = Variable.get("openalex_api_url")
 
         per_page = int(
             Variable.get("openalex_per_page", default="5")
         )
-        
-        # url = (
-        #     "https://api.openalex.org/works"
-        #     f"?filter=publication_year:{year}"
-        #     f"&per-page={limit}"
-        # )
+
+        url = (
+            f"{api_url.rstrip('/')}"
+            f"?filter=publication_year:{year}"
+            f"&per-page={per_page}"
+        )
 
         request = Request(
             url,
@@ -80,7 +82,7 @@ def first_openalex_pipeline():
             json.dump(data, file, indent=2, ensure_ascii=False)
 
         print(f"Year: {year}")
-        print("Extracted records:", len(data["results"]))
+        print("Records extracted:", len(data["results"]))
         print("Raw file:", raw_file)
 
         return str(raw_file)
@@ -350,45 +352,41 @@ def first_openalex_pipeline():
 
         print(f"Publication years: {years}")
 
-    return years
+        return years
 
-    # GET YEARS FROM AIRFLOW VARIABLES
+    # START
+    start = start_pipeline()
+
+    # GET YEARS
     years = get_openalex_years()
 
-    # TASK GROUP 1: EXTRACTION
+    # EXTRACTION
     with TaskGroup(group_id="extraction_group") as extraction_group:
-
         raw_files = extract_openalex_data.expand(
             year=years
         )
 
-    # TASK GROUP 2: TRANSFORMATION
+    # TRANSFORMATION
     with TaskGroup(group_id="transformation_group") as transformation_group:
-
         processed_files = transform_openalex_data.expand(
             raw_file_path=raw_files
         )
 
-
-    # TASK 4: VALIDATION
+    # VALIDATION
     validated_files = validate_openalex_data(
         processed_file_paths=processed_files
     )
 
-
-    # TASK 5: LOAD INTO POSTGRESQL
+    # POSTGRESQL
     loaded_count = load_to_postgres(validated_files)
 
-
-    # TASK 6: FINISH
-    start = start_pipeline()
+    # FINISH
     finish = finish_pipeline(loaded_count)
 
-
-    # TASK DEPENDENCIES
-    start >> years >> extraction_group
+    # DEPENDENCIES
+    start >> years
+    years >> extraction_group
     extraction_group >> transformation_group
-    transformation_group >> validated_files
-        
+
 
 first_openalex_pipeline()
