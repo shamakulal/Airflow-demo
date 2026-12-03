@@ -1,0 +1,47 @@
+[
+  {
+    "id": "https://openalex.org/W4327810158",
+    "original_title": "GPT-4 Technical Report",
+    "title": "GPT-4 Technical Report",
+    "title_camel_case": "gpt4TechnicalReport",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2303.08774"
+  },
+  {
+    "id": "https://openalex.org/W4322718191",
+    "original_title": "LLaMA: Open and Efficient Foundation Language Models",
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "title_camel_case": "llamaOpenAndEfficientFoundationLanguageModels",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2302.13971"
+  },
+  {
+    "id": "https://openalex.org/W4384918448",
+    "original_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "title_camel_case": "llama2OpenFoundationAndFineTunedChatModels",
+    "publication_year": 2023,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2307.09288"
+  },
+  {
+    "id": "https://openalex.org/W4315754639",
+    "original_title": "Cancer statistics, 2023",
+    "title": "Cancer statistics, 2023",
+    "title_camel_case": "cancerStatistics2023",
+    "publication_year": 2023,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21763"
+  },
+  {
+    "id": "https://openalex.org/W4390874575",
+    "original_title": "Segment Anything",
+    "title": "Segment Anything",
+    "title_camel_case": "segmentAnything",
+    "publication_year": 2023,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/iccv51070.2023.00371"
+  }
+]

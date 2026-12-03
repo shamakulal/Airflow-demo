@@ -10,6 +10,7 @@ from airflow.sdk import (
     dag,
     task,
     Param,
+    Variable,
     get_current_context,
     TaskGroup,
 )
@@ -44,11 +45,17 @@ def first_openalex_pipeline():
         context = get_current_context()
         limit = context["params"]["per_page"]
         
-        url = (
-            "https://api.openalex.org/works"
-            f"?filter=publication_year:{year}"
-            f"&per-page={limit}"
+        api_url = Variable.get("openalex_api_url")
+
+        per_page = int(
+            Variable.get("openalex_per_page", default="5")
         )
+        
+        # url = (
+        #     "https://api.openalex.org/works"
+        #     f"?filter=publication_year:{year}"
+        #     f"&per-page={limit}"
+        # )
 
         request = Request(
             url,
@@ -328,20 +335,32 @@ def first_openalex_pipeline():
         return total_loaded
     # TASK 5: FINISH
     @task
-    def finish_pipeline(validated_file_paths):
+    def finish_pipeline(loaded_count):
 
         print("ETL pipeline completed successfully!")
 
-        for file_path in validated_file_paths:
-            print("Validated output:", file_path)
+        print(f"Total records loaded into PostgreSQL: {loaded_count}")
+
+    @task
+    def get_openalex_years():
+        years = Variable.get(
+            "openalex_years",
+            deserialize_json=True
+        )
+
+        print(f"Publication years: {years}")
+
+    return years
+
+    # GET YEARS FROM AIRFLOW VARIABLES
+    years = get_openalex_years()
 
     # TASK GROUP 1: EXTRACTION
     with TaskGroup(group_id="extraction_group") as extraction_group:
 
         raw_files = extract_openalex_data.expand(
-            year=[2022, 2023, 2024]
+            year=years
         )
-
 
     # TASK GROUP 2: TRANSFORMATION
     with TaskGroup(group_id="transformation_group") as transformation_group:
@@ -367,10 +386,9 @@ def first_openalex_pipeline():
 
 
     # TASK DEPENDENCIES
-    start >> extraction_group
+    start >> years >> extraction_group
     extraction_group >> transformation_group
     transformation_group >> validated_files
-    validated_files >> load_to_postgres
-    load_to_postgres >> finish
+        
 
 first_openalex_pipeline()
