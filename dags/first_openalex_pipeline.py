@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
-
+from airflow.providers.postgres.hooks.postgres import PostgresHook
 import pendulum
 from airflow.sdk import (
     dag,
@@ -43,8 +43,7 @@ def first_openalex_pipeline():
 
         context = get_current_context()
         limit = context["params"]["per_page"]
-        if year == 2022:
-            raise ValueError("Testing Airflow retry mechanism")
+        
         url = (
             "https://api.openalex.org/works"
             f"?filter=publication_year:{year}"
@@ -149,40 +148,184 @@ def first_openalex_pipeline():
     
     # TASK 4: DATA QUALITY VALIDATION
     @task
-    def validate_openalex_data(processed_file_path: str):
+    def validate_openalex_data(processed_file_paths: list):
 
-        print("Starting data quality validation")
+        print("Starting advanced data quality validation")
 
-        with open(processed_file_path, "r", encoding="utf-8") as file:
-            records = json.load(file)
+        expected_years = {2022, 2023, 2024}
+        minimum_records_per_year = 1
 
-        # Check 1: JSON must contain a list
-        if not isinstance(records, list):
-            raise ValueError("Output must contain a JSON list")
+        found_years = set()
+        records_per_year = {}
+        seen_ids = {}
+        total_records = 0
 
-        # Check 2: Output must not be empty
-        if not records:
-            raise ValueError("No processed records found")
+        for file_path in processed_file_paths:
 
-        # Check 3: Every record must have required fields
-        for index, record in enumerate(records):
+            filename = Path(file_path).name
 
-            if not record.get("id"):
-                raise ValueError(f"Record {index} has no ID")
+            match = re.search(
+                r"openalex_processed_(\d{4})_",
+                filename
+            )
 
-            if not record.get("title"):
-                raise ValueError(f"Record {index} has no title")
-
-            if not isinstance(record.get("publication_year"), int):
+            if not match:
                 raise ValueError(
-                    f"Record {index} has an invalid publication year"
+                    f"Cannot identify publication year: {filename}"
                 )
 
-        print("Total validated records:", len(records))
+            year = int(match.group(1))
+
+            if year in found_years:
+                raise ValueError(
+                    f"Duplicate output file found for year {year}"
+                )
+
+            found_years.add(year)
+            # TEST: Simulate missing 2023 output
+            # if year == 2023:
+            #     continue
+
+            with open(file_path, "r", encoding="utf-8") as file:
+                records = json.load(file)
+            
+            # # TEST: Introduce a duplicate ID
+            # if year == 2023 and len(records) > 1:
+            #     records[1]["id"] = records[0]["id"]
+
+            if not isinstance(records, list):
+                raise ValueError(
+                    f"Invalid JSON structure for year {year}"
+                )
+
+            if not records:
+                raise ValueError(
+                    f"No records found for year {year}"
+                )
+
+            records_per_year[year] = len(records)
+
+            for index, record in enumerate(records):
+
+                record_id = record.get("id")
+                title = record.get("title")
+                publication_year = record.get("publication_year")
+
+                if not record_id:
+                    raise ValueError(
+                        f"Missing ID in year {year}, record {index}"
+                    )
+
+                if not title:
+                    raise ValueError(
+                        f"Missing title in year {year}, record {index}"
+                    )
+
+                if not isinstance(publication_year, int):
+                    raise ValueError(
+                        f"Invalid publication year in year {year}"
+                    )
+
+                if publication_year != year:
+                    raise ValueError(
+                        f"Year mismatch in {filename}: "
+                        f"record says {publication_year}"
+                    )
+
+                if record_id in seen_ids:
+                    raise ValueError(
+                        f"Duplicate OpenAlex ID: {record_id}. "
+                        f"Found in {seen_ids[record_id]} and {filename}"
+                    )
+
+                seen_ids[record_id] = filename
+                total_records += 1
+
+        # CHECK 1: MISSING YEARS
+        missing_years = expected_years - found_years
+
+        if missing_years:
+            raise ValueError(
+                f"Missing publication years: {sorted(missing_years)}"
+            )
+
+        # CHECK 2: STATISTICAL THRESHOLD
+        for year in sorted(expected_years):
+
+            count = records_per_year.get(year, 0)
+
+            if count < minimum_records_per_year:
+                raise ValueError(
+                    f"Year {year} has only {count} records"
+                )
+
+        print("Records per year:", records_per_year)
+        print("Total records:", total_records)
+        print("Unique OpenAlex IDs:", len(seen_ids))
+        print("Duplicate records: 0")
+        print("Missing years: 0")
         print("Data quality validation PASSED")
 
-        return processed_file_path
-    
+        validated_paths = [
+            str(file_path) for file_path in processed_file_paths
+        ]
+
+        return validated_paths
+    @task
+    def load_to_postgres(processed_file_paths):
+        import json
+        from pathlib import Path
+
+        hook = PostgresHook(
+            postgres_conn_id="openalex_postgres"
+        )
+
+        insert_sql = """
+            INSERT INTO publications (
+                id,
+                title,
+                original_title,
+                publication_year,
+                type,
+                doi
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id)
+            DO UPDATE SET
+                title = EXCLUDED.title,
+                original_title = EXCLUDED.original_title,
+                publication_year = EXCLUDED.publication_year,
+                type = EXCLUDED.type,
+                doi = EXCLUDED.doi;
+        """
+
+        total_loaded = 0
+
+        with hook.get_conn() as conn:
+            with conn.cursor() as cursor:
+
+                for file_path in processed_file_paths:
+                    with open(file_path, "r", encoding="utf-8") as file:
+                        records = json.load(file)
+
+                    for record in records:
+                        cursor.execute(
+                            insert_sql,
+                            (
+                                record["id"],
+                                record["title"],
+                                record.get("original_title"),
+                                record["publication_year"],
+                                record.get("type"),
+                                record.get("doi"),
+                            ),
+                        )
+
+                        total_loaded += 1
+
+        print(f"Total records loaded into PostgreSQL: {total_loaded}")
+
+        return total_loaded
     # TASK 5: FINISH
     @task
     def finish_pipeline(validated_file_paths):
@@ -199,6 +342,7 @@ def first_openalex_pipeline():
             year=[2022, 2023, 2024]
         )
 
+
     # TASK GROUP 2: TRANSFORMATION
     with TaskGroup(group_id="transformation_group") as transformation_group:
 
@@ -206,18 +350,27 @@ def first_openalex_pipeline():
             raw_file_path=raw_files
         )
 
+
     # TASK 4: VALIDATION
-    validated_files = validate_openalex_data.expand(
-        processed_file_path=processed_files
+    validated_files = validate_openalex_data(
+        processed_file_paths=processed_files
     )
 
-    # TASK 5: FINISH
-    start = start_pipeline()
-    finish = finish_pipeline(validated_files)
 
+    # TASK 5: LOAD INTO POSTGRESQL
+    loaded_count = load_to_postgres(validated_files)
+
+
+    # TASK 6: FINISH
+    start = start_pipeline()
+    finish = finish_pipeline(loaded_count)
+
+
+    # TASK DEPENDENCIES
     start >> extraction_group
     extraction_group >> transformation_group
     transformation_group >> validated_files
-    validated_files >> finish
+    validated_files >> load_to_postgres
+    load_to_postgres >> finish
 
 first_openalex_pipeline()

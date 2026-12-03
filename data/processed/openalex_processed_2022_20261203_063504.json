@@ -1,0 +1,47 @@
+[
+  {
+    "id": "https://openalex.org/W7133224126",
+    "original_title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "title_camel_case": "chainOfThoughtPromptingElicitsReasoningInLargeLanguageModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.52202/068431-1800"
+  },
+  {
+    "id": "https://openalex.org/W3168867926",
+    "original_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "title_camel_case": "loraLowRankAdaptationOfLargeLanguageModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.48550/arxiv.2106.09685"
+  },
+  {
+    "id": "https://openalex.org/W4312933868",
+    "original_title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "title_camel_case": "highResolutionImageSynthesisWithLatentDiffusionModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01042"
+  },
+  {
+    "id": "https://openalex.org/W7133211372",
+    "original_title": "Training Language Models to Follow Instructions with Human Feedback",
+    "title": "Training Language Models to Follow Instructions with Human Feedback",
+    "title_camel_case": "trainingLanguageModelsToFollowInstructionsWithHumanFeedback",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.52202/068431-2011"
+  },
+  {
+    "id": "https://openalex.org/W4206841660",
+    "original_title": "Cancer statistics, 2022",
+    "title": "Cancer statistics, 2022",
+    "title_camel_case": "cancerStatistics2022",
+    "publication_year": 2022,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21708"
+  }
+]
