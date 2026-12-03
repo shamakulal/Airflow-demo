@@ -1,0 +1,92 @@
+[
+  {
+    "id": "https://openalex.org/W7133224126",
+    "original_title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "title_camel_case": "chainOfThoughtPromptingElicitsReasoningInLargeLanguageModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.52202/068431-1800"
+  },
+  {
+    "id": "https://openalex.org/W3168867926",
+    "original_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "title_camel_case": "loraLowRankAdaptationOfLargeLanguageModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.48550/arxiv.2106.09685"
+  },
+  {
+    "id": "https://openalex.org/W4312933868",
+    "original_title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "title_camel_case": "highResolutionImageSynthesisWithLatentDiffusionModels",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01042"
+  },
+  {
+    "id": "https://openalex.org/W7133211372",
+    "original_title": "Training Language Models to Follow Instructions with Human Feedback",
+    "title": "Training Language Models to Follow Instructions with Human Feedback",
+    "title_camel_case": "trainingLanguageModelsToFollowInstructionsWithHumanFeedback",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.52202/068431-2011"
+  },
+  {
+    "id": "https://openalex.org/W4206841660",
+    "original_title": "Cancer statistics, 2022",
+    "title": "Cancer statistics, 2022",
+    "title_camel_case": "cancerStatistics2022",
+    "publication_year": 2022,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21708"
+  },
+  {
+    "id": "https://openalex.org/W4206677002",
+    "original_title": "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis",
+    "title": "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis",
+    "title_camel_case": "globalBurdenOfBacterialAntimicrobialResistanceIn2019ASystematicAnalysis",
+    "publication_year": 2022,
+    "type": "review",
+    "doi": "https://doi.org/10.1016/s0140-6736(21)02724-0"
+  },
+  {
+    "id": "https://openalex.org/W4281687410",
+    "original_title": "Diagnostic and Statistical Manual of Mental Disorders",
+    "title": "Diagnostic and Statistical Manual of Mental Disorders",
+    "title_camel_case": "diagnosticAndStatisticalManualOfMentalDisorders",
+    "publication_year": 2022,
+    "type": "book",
+    "doi": "https://doi.org/10.1176/appi.books.9780890425787"
+  },
+  {
+    "id": "https://openalex.org/W4226002507",
+    "original_title": "Masked Autoencoders Are Scalable Vision Learners",
+    "title": "Masked Autoencoders Are Scalable Vision Learners",
+    "title_camel_case": "maskedAutoencodersAreScalableVisionLearners",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01553"
+  },
+  {
+    "id": "https://openalex.org/W4312443924",
+    "original_title": "A ConvNet for the 2020s",
+    "title": "A ConvNet for the 2020s",
+    "title_camel_case": "aConvnetForThe2020s",
+    "publication_year": 2022,
+    "type": "conference-paper",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01167"
+  },
+  {
+    "id": "https://openalex.org/W4206662285",
+    "original_title": "Hallmarks of Cancer: New Dimensions",
+    "title": "Hallmarks of Cancer: New Dimensions",
+    "title_camel_case": "hallmarksOfCancerNewDimensions",
+    "publication_year": 2022,
+    "type": "review",
+    "doi": "https://doi.org/10.1158/2159-8290.cd-21-1059"
+  }
+]

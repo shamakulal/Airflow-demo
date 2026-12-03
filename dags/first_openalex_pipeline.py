@@ -1,7 +1,7 @@
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -18,7 +18,7 @@ from airflow.sdk import (
 @dag(
     dag_id="first_openalex_pipeline",
     description="OpenAlex ETL pipeline",
-    schedule=None,
+    schedule="0 9 * * *",
     start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
     catchup=False,
     tags=["openalex", "etl"],
@@ -34,12 +34,17 @@ def first_openalex_pipeline():
         print("OpenAlex pipeline started!")
 
     # TASK 2: EXTRACT
-    @task
+    @task(
+        retries=2,
+        retry_delay=timedelta(minutes=1),
+        execution_timeout=timedelta(minutes=5),
+    )
     def extract_openalex_data(year: int):
 
         context = get_current_context()
         limit = context["params"]["per_page"]
-
+        if year == 2022:
+            raise ValueError("Testing Airflow retry mechanism")
         url = (
             "https://api.openalex.org/works"
             f"?filter=publication_year:{year}"

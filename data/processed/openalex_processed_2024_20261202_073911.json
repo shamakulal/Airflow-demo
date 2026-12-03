@@ -1,0 +1,92 @@
+[
+  {
+    "id": "https://openalex.org/W4393935425",
+    "original_title": "Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+    "title": "Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+    "title_camel_case": "globalCancerStatistics2022GlobocanEstimatesOfIncidenceAndMortalityWorldwideFor36CancersIn185Countries",
+    "publication_year": 2024,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21834"
+  },
+  {
+    "id": "https://openalex.org/W4401306886",
+    "original_title": "The Llama 3 Herd of Models",
+    "title": "The Llama 3 Herd of Models",
+    "title_camel_case": "theLlama3HerdOfModels",
+    "publication_year": 2024,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2407.21783"
+  },
+  {
+    "id": "https://openalex.org/W4396721167",
+    "original_title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+    "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+    "title_camel_case": "accurateStructurePredictionOfBiomolecularInteractionsWithAlphafold3",
+    "publication_year": 2024,
+    "type": "article",
+    "doi": "https://doi.org/10.1038/s41586-024-07487-w"
+  },
+  {
+    "id": "https://openalex.org/W4390946922",
+    "original_title": "Cancer statistics, 2024",
+    "title": "Cancer statistics, 2024",
+    "title_camel_case": "cancerStatistics2024",
+    "publication_year": 2024,
+    "type": "article",
+    "doi": "https://doi.org/10.3322/caac.21820"
+  },
+  {
+    "id": "https://openalex.org/W4366208220",
+    "original_title": "DINOv2: Learning Robust Visual Features without Supervision",
+    "title": "DINOv2: Learning Robust Visual Features without Supervision",
+    "title_camel_case": "dinov2LearningRobustVisualFeaturesWithoutSupervision",
+    "publication_year": 2024,
+    "type": "article",
+    "doi": "https://doi.org/10.48550/arxiv.2304.07193"
+  },
+  {
+    "id": "https://openalex.org/W4391631327",
+    "original_title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "title_camel_case": "deepseekmathPushingTheLimitsOfMathematicalReasoningInOpenLanguageModels",
+    "publication_year": 2024,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2402.03300"
+  },
+  {
+    "id": "https://openalex.org/W4405655184",
+    "original_title": "Qwen2.5 Technical Report",
+    "title": "Qwen2.5 Technical Report",
+    "title_camel_case": "qwen25TechnicalReport",
+    "publication_year": 2024,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2412.15115"
+  },
+  {
+    "id": "https://openalex.org/W4404330874",
+    "original_title": "GPT-4o System Card",
+    "title": "GPT-4o System Card",
+    "title_camel_case": "gpt4oSystemCard",
+    "publication_year": 2024,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2410.21276"
+  },
+  {
+    "id": "https://openalex.org/W4392777592",
+    "original_title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+    "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+    "title_camel_case": "kdigo2024ClinicalPracticeGuidelineForTheEvaluationAndManagementOfChronicKidneyDisease",
+    "publication_year": 2024,
+    "type": "article",
+    "doi": "https://doi.org/10.1016/j.kint.2023.10.018"
+  },
+  {
+    "id": "https://openalex.org/W4405903187",
+    "original_title": "DeepSeek-V3 Technical Report",
+    "title": "DeepSeek-V3 Technical Report",
+    "title_camel_case": "deepseekV3TechnicalReport",
+    "publication_year": 2024,
+    "type": "preprint",
+    "doi": "https://doi.org/10.48550/arxiv.2412.19437"
+  }
+]
